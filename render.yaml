@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: lets-chat-server
+    rootDir: server
+    env: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build || echo "no build step"
+    startCommand: npm start
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: MONGODB_DB
+        sync: false
+
